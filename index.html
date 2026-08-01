@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F1F4F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Schedario">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Schedario — le mie ricette</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2316645F'/%3E%3Cpath d='M8 5v7a2 2 0 0 0 4 0V5M10 12v8M17 5c-1.4 1.4-2 3-2 5s.6 3 2 3.6V20' stroke='%23fff' stroke-width='1.7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --porcellana:#F1F4F0; --carta:#FFFFFF; --inchiostro:#1B2A28; --tenue:#78857F;
+  --linea:#DBE3DC; --maiolica:#16645F; --brace:#C42D1C; --miele:#BE8526;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --stretta: 'Avenir Next Condensed', 'Helvetica Neue', 'Arial Narrow', var(--sans);
+  --dati: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--porcellana); color: var(--inchiostro); font-family: var(--sans);
+  min-height: 100vh; -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--maiolica); outline-offset: 2px; }
+svg { width: 1em; height: 1em; display: block; }
+
+.sr-guscio { max-width: 540px; margin: 0 auto; padding: 0 16px 140px; }
+.sr-etichetta { font-family: var(--stretta); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--tenue); display: block; }
+.sr-dati { font-family: var(--dati); font-size: 11.5px; color: var(--tenue); letter-spacing: -.01em; }
+
+.sr-testata { position: sticky; top: 0; z-index: 20; background: var(--porcellana); padding: 18px 16px 10px; margin: 0 -16px; border-bottom: 1px solid var(--linea); }
+.sr-testata-riga { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+.sr-marchio { font-family: var(--stretta); font-size: 27px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin: 0; }
+.sr-marchio-piccolo { font-size: 17px; letter-spacing: .08em; }
+.sr-marchio-gruppo { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
+.sr-testata-editor { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+.sr-icone { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+.sr-icona { position: relative; width: 37px; height: 37px; border-radius: 11px; border: 1px solid var(--linea); background: var(--carta); display: flex; align-items: center; justify-content: center; font-size: 17px; }
+.sr-icona:active { transform: scale(.94); }
+.sr-pallino { position: absolute; top: -6px; right: -6px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--brace); color: #fff; font-family: var(--dati); font-size: 10.5px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--porcellana); }
+
+.sr-ricerca { display: flex; align-items: center; gap: 9px; background: var(--carta); border: 1px solid var(--linea); border-radius: 11px; padding: 0 11px; height: 42px; color: var(--tenue); font-size: 17px; }
+.sr-ricerca input { flex: 1; border: none; background: none; outline: none; font-size: 15px; color: var(--inchiostro); min-width: 0; }
+.sr-filtri { display: flex; gap: 7px; overflow-x: auto; padding: 11px 0 3px; scrollbar-width: none; flex-wrap: nowrap; }
+.sr-filtri::-webkit-scrollbar { display: none; }
+.sr-filtro { flex: 0 0 auto; font-family: var(--stretta); font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--linea); background: var(--carta); white-space: nowrap; }
+.sr-filtro-on { background: var(--inchiostro); border-color: var(--inchiostro); color: #fff !important; }
+
+.sr-nota { display: flex; gap: 9px; align-items: flex-start; background: #FDF3E3; border: 1px solid #EBD9BC; border-radius: 11px; padding: 11px 13px; margin-top: 16px; font-size: 13px; line-height: 1.45; color: #6B5527; }
+
+.sr-elenco { display: flex; flex-direction: column; gap: 9px; padding-top: 16px; }
+.sr-scheda { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--carta); border: 1px solid var(--linea); border-radius: 13px; padding: 11px 11px 11px 0; overflow: hidden; transition: transform .12s ease; }
+.sr-scheda:active { transform: scale(.985); }
+.sr-dorso { width: 6px; align-self: stretch; margin-right: 3px; flex: 0 0 6px; }
+.sr-scheda-testo { flex: 1; min-width: 0; padding-left: 8px; }
+.sr-scheda-titolo { display: block; font-family: var(--stretta); font-size: 19px; font-weight: 600; line-height: 1.15; margin: 3px 0 4px; }
+.sr-mini { width: 62px; height: 62px; border-radius: 9px; object-fit: cover; flex: 0 0 62px; }
+.sr-mini-vuota { display: flex; align-items: center; justify-content: center; background: var(--porcellana); border: 1px dashed var(--linea); font-size: 20px; }
+.sr-stella-mini { color: var(--miele); flex: 0 0 auto; font-size: 14px; }
+
+.sr-vuoto { text-align: center; padding: 60px 18px; }
+.sr-vuoto-titolo { font-family: var(--stretta); font-size: 21px; font-weight: 600; margin: 0 0 8px; }
+.sr-vuoto-testo { color: var(--tenue); font-size: 14.5px; line-height: 1.5; margin: 0 0 20px; }
+
+.sr-ancora { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; max-width: 540px; margin: 0 auto; padding: 0 16px 20px; pointer-events: none; }
+.sr-ancora-destra { display: flex; justify-content: flex-end; }
+.sr-fab { pointer-events: auto; width: 58px; height: 58px; border-radius: 50%; background: var(--maiolica); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(22,100,95,.34); font-size: 24px; }
+.sr-fab:active { transform: scale(.94); }
+
+.sr-timer { pointer-events: auto; background: var(--inchiostro); color: #F1F4F0; border-radius: 15px; padding: 12px 13px 10px; box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+.sr-timer-finito { background: var(--brace); }
+.sr-timer-riga { display: flex; align-items: center; gap: 9px; }
+.sr-timer-cifre { font-family: var(--dati); font-size: 27px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.sr-timer-info { flex: 1; min-width: 0; }
+.sr-timer-passo { color: rgba(255,255,255,.62) !important; }
+.sr-timer-testo { display: block; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(255,255,255,.86); }
+.sr-tondo { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--linea); flex: 0 0 34px; font-size: 17px; }
+.sr-timer .sr-tondo { border-color: rgba(255,255,255,.25); }
+.sr-tondo-pieno { background: #fff; color: var(--inchiostro); border-color: #fff; }
+.sr-progresso { height: 3px; background: rgba(255,255,255,.2); border-radius: 2px; margin-top: 9px; overflow: hidden; }
+.sr-progresso span { display: block; height: 100%; background: #fff; transition: width 1s linear; }
+
+.sr-copertina { position: relative; margin: 0 -16px; height: 230px; background: var(--linea); }
+.sr-copertina img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sr-copertina-vuota { width: 100%; height: 100%; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.13) 0 12px, transparent 12px 24px); }
+.sr-galleggiante { position: absolute; top: 14px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.94); color: var(--inchiostro); display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,.16); font-size: 19px; }
+.sr-sinistra { left: 16px; } .sr-destra { right: 16px; }
+
+.sr-targa { background: var(--porcellana); border-radius: 15px 15px 0 0; margin-top: -22px; position: relative; padding: 18px 0 4px; }
+.sr-titolo { font-family: var(--stretta); font-size: 31px; font-weight: 700; line-height: 1.06; margin: 6px 0 0; }
+.sr-note { color: var(--tenue); font-size: 14.5px; line-height: 1.5; margin: 9px 0 0; }
+.sr-quadro { display: flex; gap: 8px; margin: 18px 0 4px; }
+.sr-quadro > div { flex: 1; background: var(--carta); border: 1px solid var(--linea); border-radius: 11px; padding: 9px 11px; }
+.sr-quadro b { font-family: var(--dati); font-size: 15px; display: block; margin-top: 3px; }
+
+.sr-sezione { margin-top: 30px; }
+.sr-sezione h3, .sr-sotto { font-family: var(--stretta); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; margin: 0 0 12px; }
+.sr-sezione-testata { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+.sr-sezione-testata h3 { margin: 0; }
+.sr-porzioni { display: flex; align-items: center; gap: 12px; background: var(--carta); border: 1px solid var(--linea); border-radius: 999px; padding: 4px 12px; font-family: var(--dati); font-size: 12.5px; }
+.sr-porzioni button { font-size: 17px; line-height: 1; color: var(--maiolica); }
+
+.sr-ingredienti { list-style: none; margin: 0; padding: 0; }
+.sr-ingredienti li { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-bottom: 1px dashed var(--linea); font-size: 15.5px; }
+.sr-ingredienti li > span:nth-of-type(1) { flex: 1; min-width: 0; }
+.sr-qta { font-size: 13px; color: var(--inchiostro); white-space: nowrap; }
+.sr-spunta { width: 21px; height: 21px; border-radius: 6px; border: 1.5px solid var(--linea); background: var(--carta); display: flex; align-items: center; justify-content: center; flex: 0 0 21px; font-size: 13px; }
+.sr-spunta-on { background: var(--maiolica); border-color: var(--maiolica); color: #fff; }
+.sr-barrato { text-decoration: line-through; color: var(--tenue); }
+.sr-origine { display: block; font-family: var(--dati); font-size: 10.5px; color: var(--tenue); margin-top: 3px; }
+.sr-spesa-lista li { padding: 12px 0; }
+
+.sr-passaggi { list-style: none; margin: 0; padding: 0; }
+.sr-passaggi li { display: flex; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+.sr-passaggi p { margin: 0; font-size: 15.5px; line-height: 1.52; }
+.sr-numero { font-family: var(--dati); font-size: 12px; font-weight: 600; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--linea); display: flex; align-items: center; justify-content: center; flex: 0 0 30px; background: var(--carta); }
+.sr-passo-attivo { background: rgba(22,100,95,.05); }
+.sr-avvia { display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; font-family: var(--dati); font-size: 12px; background: var(--carta); border: 1px solid var(--linea); border-radius: 999px; padding: 5px 11px; color: var(--maiolica); }
+
+.sr-azioni { display: flex; gap: 9px; margin-top: 30px; }
+.sr-piede-azioni { display: flex; gap: 9px; margin-top: 24px; }
+.sr-bottone { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-family: var(--stretta); font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 12px 16px; border-radius: 11px; border: 1px solid var(--linea); background: var(--carta); flex: 1; }
+.sr-bottone-pieno { background: var(--maiolica); border-color: var(--maiolica); color: #fff; flex: 0 0 auto; }
+.sr-bottone-rosso { color: var(--brace); }
+.sr-bottone-icona { flex: 0 0 54px; padding: 12px 0; font-size: 17px; }
+.sr-largo { width: 100%; margin-top: 26px; padding: 15px; }
+.sr-largo-corto { width: 100%; }
+
+.sr-modulo { padding-top: 18px; }
+.sr-campo { display: block; margin-bottom: 14px; }
+.sr-campo input, .sr-campo textarea, .sr-riga-lista input, .sr-riga-passo textarea {
+  width: 100%; background: var(--carta); border: 1px solid var(--linea); border-radius: 10px;
+  padding: 11px 12px; font-size: 16px; outline: none; margin-top: 5px; resize: vertical;
+}
+.sr-campo input:focus, .sr-campo textarea:focus, .sr-riga-lista input:focus, .sr-riga-passo textarea:focus { border-color: var(--maiolica); }
+.sr-spazio { margin-top: 6px; }
+.sr-terzine { display: flex; gap: 8px; }
+.sr-terzine .sr-campo { flex: 1; }
+.sr-foto { width: 100%; height: 165px; border: 1px dashed var(--linea); border-radius: 13px; background: var(--carta); overflow: hidden; margin: 16px 0 6px; display: flex; align-items: center; justify-content: center; }
+.sr-foto img { width: 100%; height: 100%; object-fit: cover; }
+.sr-foto-vuota { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--tenue); font-size: 14px; }
+.sr-foto-vuota svg { width: 22px; height: 22px; }
+.sr-testo-azione { font-size: 13px; color: var(--brace); margin-bottom: 14px; }
+.sr-sotto { margin-top: 30px; }
+.sr-primo { margin-top: 0; }
+.sr-riga-lista { display: flex; gap: 6px; align-items: center; margin-bottom: 7px; }
+.sr-riga-lista input { margin-top: 0; }
+.sr-aggiunta { margin: 18px 0 4px; }
+.sr-mini-input { flex: 0 0 62px; text-align: center; font-family: var(--dati); font-size: 14px !important; }
+.sr-togli { color: var(--tenue); padding: 6px; flex: 0 0 auto; font-size: 15px; }
+.sr-riga-passo { display: flex; gap: 10px; margin-bottom: 12px; }
+.sr-riga-passo-corpo { flex: 1; min-width: 0; }
+.sr-riga-passo textarea { margin-top: 0; }
+.sr-riga-passo-piede { display: flex; align-items: center; gap: 9px; margin-top: 6px; }
+.sr-aggiungi { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; color: var(--maiolica); padding: 8px 0; font-weight: 600; }
+.sr-aggiungi svg { width: 15px; height: 15px; }
+
+.sr-blocco { background: var(--carta); border: 1px solid var(--linea); border-radius: 14px; padding: 17px; margin-bottom: 13px; }
+.sr-blocco p { font-size: 14px; color: var(--tenue); line-height: 1.52; margin: 0 0 15px; }
+.sr-pacco { width: 100%; margin-top: 13px; font-family: var(--dati); font-size: 11px; line-height: 1.4; border: 1px solid var(--linea); border-radius: 10px; padding: 10px; background: var(--porcellana); resize: vertical; outline: none; color: var(--tenue); }
+.sr-pacco-alto { color: var(--inchiostro); }
+
+.sr-velo { position: fixed; inset: 0; background: rgba(27,42,40,.42); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 60; }
+.sr-modale { background: var(--carta); border-radius: 15px; padding: 22px; max-width: 340px; width: 100%; }
+.sr-modale h4 { font-family: var(--stretta); font-size: 19px; margin: 0 0 8px; }
+.sr-modale p { font-size: 14px; color: var(--tenue); line-height: 1.5; margin: 0 0 18px; }
+.sr-modale-azioni { display: flex; gap: 9px; }
+.sr-avviso { position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%); background: var(--inchiostro); color: #fff; font-size: 13.5px; padding: 10px 17px; border-radius: 999px; z-index: 70; box-shadow: 0 6px 18px rgba(0,0,0,.22); max-width: 86%; text-align: center; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="sr-guscio" id="guscio"></div>
+<div id="fisso"></div>
+<div id="strati"></div>
+<input type="file" id="fileFoto" accept="image/*" style="display:none">
+<input type="file" id="fileBackup" accept="application/json,.json" style="display:none">
+
+<script>
+"use strict";
+
+/* ───────── icone ───────── */
+const S = (d, f) => '<svg viewBox="0 0 24 24" fill="' + (f || 'none') + '" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+const I = {
+  piu: S('<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>'),
+  cerca: S('<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/>'),
+  freccia: S('<line x1="20" y1="12" x2="4" y2="12"/><polyline points="10,6 4,12 10,18"/>'),
+  x: S('<line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>'),
+  ok: S('<polyline points="4,12.5 9,17.5 20,6.5"/>'),
+  stella: S('<polygon points="12,3 14.7,9.2 21.4,9.8 16.3,14.2 17.8,20.8 12,17.3 6.2,20.8 7.7,14.2 2.6,9.8 9.3,9.2"/>'),
+  stellaPiena: S('<polygon points="12,3 14.7,9.2 21.4,9.8 16.3,14.2 17.8,20.8 12,17.3 6.2,20.8 7.7,14.2 2.6,9.8 9.3,9.2"/>', 'currentColor'),
+  cestino: S('<line x1="4" y1="7" x2="20" y2="7"/><path d="M9.5 7V4.6h5V7"/><path d="M6.5 7l1 12.4h9L17.5 7"/>'),
+  matita: S('<path d="M4 20h4L20.2 7.8l-4-4L4 16z"/>'),
+  orologio: S('<circle cx="12" cy="12" r="8.5"/><polyline points="12,7 12,12 15.5,14"/>'),
+  play: S('<polygon points="7.5,5 19,12 7.5,19"/>', 'currentColor'),
+  pausa: S('<rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/>', 'currentColor'),
+  giro: S('<path d="M4.2 12a7.8 7.8 0 1 0 2.4-5.6"/><polyline points="4,4 4,9 9,9"/>'),
+  fotocamera: S('<path d="M3 8.4h4L8.4 6h7.2L17 8.4h4V19H3z"/><circle cx="12" cy="13.4" r="3.4"/>'),
+  posate: S('<path d="M7 3v7.5a2 2 0 0 0 4 0V3"/><line x1="9" y1="10.5" x2="9" y2="21"/><path d="M17.5 3c-1.4 1.4-2 3-2 5s.6 3 2 3.6V21"/>'),
+  carrello: S('<circle cx="10" cy="19.6" r="1.4"/><circle cx="17.2" cy="19.6" r="1.4"/><path d="M2.6 4h2.6l2.5 11.6h11L20.8 8H6.1"/>'),
+  regola: S('<line x1="4" y1="8.5" x2="20" y2="8.5"/><line x1="4" y1="15.5" x2="20" y2="15.5"/><circle cx="10" cy="8.5" r="2.2"/><circle cx="15.5" cy="15.5" r="2.2"/>'),
+  condividi: S('<circle cx="18" cy="5.6" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.4" r="2.6"/><line x1="8.4" y1="10.8" x2="15.6" y2="6.9"/><line x1="8.4" y1="13.2" x2="15.6" y2="17.1"/>'),
+  copia: S('<rect x="8.6" y="8.6" width="11.8" height="11.8" rx="2.5"/><path d="M15.4 5.4H6.2a2 2 0 0 0-2 2v9.2"/>'),
+  carica: S('<path d="M12 16.5V4"/><polyline points="7,9 12,4 17,9"/><path d="M4 15v3.2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V15"/>'),
+  info: S('<circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor"/>')
+};
+
+/* ───────── dati ───────── */
+const CATEGORIE = [
+  { id:'antipasti', nome:'Antipasti', colore:'#3E7C63' },
+  { id:'primi',     nome:'Primi',     colore:'#C4562A' },
+  { id:'secondi',   nome:'Secondi',   colore:'#9A2E38' },
+  { id:'contorni',  nome:'Contorni',  colore:'#6E8B2E' },
+  { id:'dolci',     nome:'Dolci',     colore:'#BE8526' },
+  { id:'lievitati', nome:'Lievitati', colore:'#8A6A4B' },
+  { id:'bevande',   nome:'Bevande',   colore:'#2E6C8E' },
+  { id:'altro',     nome:'Altro',     colore:'#5B6560' }
+];
+const catDi = id => CATEGORIE.find(c => c.id === id) || CATEGORIE[7];
+
+const KI = 'ricettario:indice', KS = 'ricettario:spesa', kr = id => 'ricetta:' + id;
+const memoria = {};
+let persistente = true;
+
+try { localStorage.setItem('__prova', '1'); localStorage.removeItem('__prova'); }
+catch (e) { persistente = false; }
+
+function leggi(k) {
+  if (persistente) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) {} }
+  return memoria[k] !== undefined ? memoria[k] : null;
+}
+function scrivi(k, v) {
+  memoria[k] = v;
+  if (!persistente) return false;
+  try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+  catch (e) { avvisa('Memoria piena: fai un backup e togli qualche foto'); return false; }
+}
+function cancellaChiave(k) {
+  delete memoria[k];
+  if (persistente) { try { localStorage.removeItem(k); } catch (e) {} }
+}
+
+/* ───────── utilità ───────── */
+const uid = () => Math.random().toString(36).slice(2, 9);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const normalizza = s => String(s || '').trim().toLowerCase();
+const numero = v => { const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; };
+const mostraQta = (v, f) => { const n = numero(v); return n === null ? String(v || '') : String(Math.round(n * f * 100) / 100).replace('.', ','); };
+const durata = m => {
+  const n = parseInt(m, 10);
+  if (!n || n <= 0) return '—';
+  if (n < 60) return n + ' min';
+  const h = Math.floor(n / 60), r = n % 60;
+  return r ? h + ' h ' + r : h + ' h';
+};
+const cronometro = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+
+function ridimensiona(file, lato, qualita) {
+  return new Promise((ok, no) => {
+    const fr = new FileReader();
+    fr.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const s = Math.min(1, lato / Math.max(img.width, img.height));
+        const w = Math.round(img.width * s), h = Math.round(img.height * s);
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        ok(c.toDataURL('image/jpeg', qualita));
+      };
+      img.onerror = no;
+      img.src = e.target.result;
+    };
+    fr.onerror = no;
+    fr.readAsDataURL(file);
+  });
+}
+
+async function copiaTesto(t) {
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(t); return true; } } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    const r = document.execCommand('copy'); ta.remove(); return r;
+  } catch (e) { return false; }
+}
+
+function scaricaFile(nome, contenuto) {
+  try {
+    const url = URL.createObjectURL(new Blob([contenuto], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    return true;
+  } catch (e) { return false; }
+}
+
+function formattaRicetta(r) {
+  const tot = (parseInt(r.tempoPrep, 10) || 0) + (parseInt(r.tempoCottura, 10) || 0);
+  const righe = [r.titolo.toUpperCase(), catDi(r.categoria).nome + ' · ' + r.porzioni + ' pers. · ' + durata(tot)];
+  if (r.note) righe.push('', r.note);
+  righe.push('', 'INGREDIENTI');
+  r.ingredienti.filter(i => i.nome).forEach(i => righe.push('– ' + [i.qta, i.unita, i.nome].filter(Boolean).join(' ')));
+  righe.push('', 'PROCEDIMENTO');
+  r.passaggi.filter(p => p.testo).forEach((p, n) => {
+    const m = parseInt(p.minuti, 10);
+    righe.push((n + 1) + '. ' + p.testo + (m > 0 ? ' (' + m + ' min)' : ''));
+  });
+  return righe.join('\n');
+}
+
+function suona() {
+  try {
+    const C = window.AudioContext || window.webkitAudioContext;
+    const ctx = new C();
+    [0, 0.4, 0.8].forEach(off => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + off);
+      g.gain.exponentialRampToValueAtTime(0.28, ctx.currentTime + off + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + off + 0.3);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + off); o.stop(ctx.currentTime + off + 0.32);
+    });
+    setTimeout(() => ctx.close(), 2000);
+  } catch (e) {}
+}
+
+const nuovaRicetta = () => ({
+  id: 'r' + Date.now().toString(36) + uid(),
+  titolo: '', categoria: 'primi', note: '', porzioni: 4,
+  tempoPrep: '', tempoCottura: '', preferito: false, immagine: null, miniatura: null,
+  ingredienti: [{ id: uid(), qta: '', unita: '', nome: '' }],
+  passaggi: [{ id: uid(), testo: '', minuti: '' }],
+  creato: Date.now()
+});
+
+const ESEMPIO = () => Object.assign(nuovaRicetta(), {
+  titolo: 'Pasta e patate', categoria: 'primi', porzioni: 4, tempoPrep: 15, tempoCottura: 35,
+  note: 'Quella di casa: patate sfatte, pasta mista, la crosta di parmigiano dentro.',
+  ingredienti: [
+    { id: uid(), qta: '320', unita: 'g', nome: 'pasta mista' },
+    { id: uid(), qta: '600', unita: 'g', nome: 'patate' },
+    { id: uid(), qta: '1', unita: '', nome: 'cipolla dorata' },
+    { id: uid(), qta: '2', unita: 'cucchiai', nome: 'olio extravergine' },
+    { id: uid(), qta: '1', unita: 'pezzo', nome: 'crosta di parmigiano' },
+    { id: uid(), qta: '1', unita: 'l', nome: 'acqua calda' }
+  ],
+  passaggi: [
+    { id: uid(), testo: 'Trita la cipolla e falla appassire nell\u2019olio a fuoco basso.', minuti: 8 },
+    { id: uid(), testo: 'Aggiungi le patate a cubetti, sala e falle insaporire mescolando.', minuti: 5 },
+    { id: uid(), testo: 'Copri con l\u2019acqua calda, unisci la crosta di parmigiano e cuoci finché le patate iniziano a sfaldarsi.', minuti: 20 },
+    { id: uid(), testo: 'Butta la pasta nella pentola e cuoci mescolando, aggiungendo acqua se asciuga troppo.', minuti: 10 },
+    { id: uid(), testo: 'Spegni, lascia riposare coperto e servi con pepe e un filo d\u2019olio a crudo.', minuti: 3 }
+  ]
+});
+
+/* ───────── stato ───────── */
+const stato = {
+  vista: 'lista', indice: [], spesa: [], corrente: null, bozza: null, nuova: false,
+  cerca: '', filtro: 'tutte', porzioni: 4, spuntati: {}, timer: null, conferma: false,
+  voceNome: '', voceQta: '', pacco: '', incolla: ''
+};
+
+const guscio = document.getElementById('guscio');
+const fisso = document.getElementById('fisso');
+const strati = document.getElementById('strati');
+
+/* ───────── viste ───────── */
+function vistaLista() {
+  const attive = CATEGORIE.filter(c => stato.indice.some(v => v.categoria === c.id));
+  const nSpesa = stato.spesa.filter(v => !v.spuntato).length;
+  return '' +
+  '<header class="sr-testata">' +
+    '<div class="sr-testata-riga">' +
+      '<div class="sr-marchio-gruppo"><h1 class="sr-marchio">Schedario</h1>' +
+      '<span class="sr-dati">' + stato.indice.length + (stato.indice.length === 1 ? ' ricetta' : ' ricette') + '</span></div>' +
+      '<div class="sr-icone">' +
+        '<button class="sr-icona" data-a="spesa" aria-label="Lista della spesa">' + I.carrello +
+          (nSpesa ? '<span class="sr-pallino">' + nSpesa + '</span>' : '') + '</button>' +
+        '<button class="sr-icona" data-a="archivio" aria-label="Backup">' + I.regola + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="sr-ricerca">' + I.cerca +
+      '<input data-in="cerca" value="' + esc(stato.cerca) + '" placeholder="Cerca per nome o ingrediente" aria-label="Cerca">' +
+      (stato.cerca ? '<button data-a="pulisciCerca" aria-label="Cancella">' + I.x + '</button>' : '') +
+    '</div>' +
+    '<div class="sr-filtri">' +
+      '<button class="sr-filtro' + (stato.filtro === 'tutte' ? ' sr-filtro-on' : '') + '" data-a="filtro" data-v="tutte">Tutte</button>' +
+      '<button class="sr-filtro' + (stato.filtro === 'preferiti' ? ' sr-filtro-on' : '') + '" data-a="filtro" data-v="preferiti">Preferite</button>' +
+      attive.map(c => '<button class="sr-filtro' + (stato.filtro === c.id ? ' sr-filtro-on' : '') + '" data-a="filtro" data-v="' + c.id + '" style="' +
+        (stato.filtro === c.id ? 'background:' + c.colore + ';border-color:' + c.colore : 'color:' + c.colore) + '">' + c.nome + '</button>').join('') +
+    '</div>' +
+  '</header>' +
+  (persistente ? '' : '<div class="sr-nota">' + I.info + '<span>Questo browser non sta salvando i dati sul dispositivo. Le ricette restano solo finché la pagina è aperta: usa il backup per non perderle.</span></div>') +
+  '<div id="elenco">' + elencoHTML() + '</div>';
+}
+
+function elencoHTML() {
+  const c = stato.cerca.trim().toLowerCase();
+  const visibili = stato.indice.filter(v => {
+    if (stato.filtro === 'preferiti' && !v.preferito) return false;
+    if (stato.filtro !== 'tutte' && stato.filtro !== 'preferiti' && v.categoria !== stato.filtro) return false;
+    return !c || v.cerca.indexOf(c) !== -1;
+  });
+  if (!visibili.length) {
+    const vuoto = stato.indice.length === 0;
+    return '<div class="sr-vuoto"><p class="sr-vuoto-titolo">' + (vuoto ? 'Lo schedario è vuoto' : 'Nessuna ricetta trovata') + '</p>' +
+      '<p class="sr-vuoto-testo">' + (vuoto
+        ? 'Aggiungi la prima ricetta con il pulsante in basso: ingredienti, passaggi, tempi e foto.'
+        : 'Prova a cambiare filtro o a cercare un altro ingrediente.') + '</p>' +
+      (vuoto ? '<button class="sr-bottone" style="flex:0 0 auto" data-a="esempio">Carica una ricetta d\u2019esempio</button>' : '') + '</div>';
+  }
+  return '<div class="sr-elenco">' + visibili.map(v => {
+    const cat = catDi(v.categoria);
+    return '<button class="sr-scheda" data-a="apri" data-id="' + v.id + '">' +
+      '<span class="sr-dorso" style="background:' + cat.colore + '"></span>' +
+      '<span class="sr-scheda-testo">' +
+        '<span class="sr-etichetta" style="color:' + cat.colore + '">' + cat.nome + '</span>' +
+        '<span class="sr-scheda-titolo">' + esc(v.titolo) + '</span>' +
+        '<span class="sr-dati">' + durata(v.tempoTot) + '</span>' +
+      '</span>' +
+      (v.preferito ? '<span class="sr-stella-mini">' + I.stellaPiena + '</span>' : '') +
+      (v.miniatura ? '<img class="sr-mini" src="' + v.miniatura + '" alt="">'
+                   : '<span class="sr-mini sr-mini-vuota" style="color:' + cat.colore + '">' + I.posate + '</span>') +
+    '</button>';
+  }).join('') + '</div>';
+}
+
+function vistaDettaglio() {
+  const r = stato.corrente, cat = catDi(r.categoria);
+  const f = (r.porzioni ? stato.porzioni / r.porzioni : 1) || 1;
+  const tot = (parseInt(r.tempoPrep, 10) || 0) + (parseInt(r.tempoCottura, 10) || 0);
+  const attivo = stato.timer && stato.timer.inCorso ? stato.timer.passoId : null;
+  return '' +
+  '<div class="sr-copertina">' +
+    (r.immagine ? '<img src="' + r.immagine + '" alt="">' : '<div class="sr-copertina-vuota" style="background:' + cat.colore + '"></div>') +
+    '<button class="sr-galleggiante sr-sinistra" data-a="home" aria-label="Indietro">' + I.freccia + '</button>' +
+    '<button class="sr-galleggiante sr-destra" data-a="preferito" aria-label="Preferita" style="color:' + (r.preferito ? '#BE8526' : '#1B2A28') + '">' +
+      (r.preferito ? I.stellaPiena : I.stella) + '</button>' +
+  '</div>' +
+  '<div class="sr-targa">' +
+    '<span class="sr-etichetta" style="color:' + cat.colore + '">' + cat.nome + '</span>' +
+    '<h2 class="sr-titolo">' + esc(r.titolo) + '</h2>' +
+    (r.note ? '<p class="sr-note">' + esc(r.note) + '</p>' : '') +
+  '</div>' +
+  '<div class="sr-quadro">' +
+    '<div><span class="sr-etichetta">Prep.</span><b>' + durata(r.tempoPrep) + '</b></div>' +
+    '<div><span class="sr-etichetta">Cottura</span><b>' + durata(r.tempoCottura) + '</b></div>' +
+    '<div><span class="sr-etichetta">Totale</span><b>' + durata(tot) + '</b></div>' +
+  '</div>' +
+  '<section class="sr-sezione">' +
+    '<div class="sr-sezione-testata"><h3>Ingredienti</h3>' +
+      '<div class="sr-porzioni"><button data-a="porzMeno" aria-label="Meno">−</button>' +
+      '<span><b>' + stato.porzioni + '</b> pers.</span>' +
+      '<button data-a="porzPiu" aria-label="Più">+</button></div>' +
+    '</div>' +
+    '<ul class="sr-ingredienti">' + r.ingredienti.filter(i => i.nome).map(i =>
+      '<li><button class="sr-spunta' + (stato.spuntati[i.id] ? ' sr-spunta-on' : '') + '" data-a="spunta" data-id="' + i.id + '" aria-label="Segna">' +
+      (stato.spuntati[i.id] ? I.ok : '') + '</button>' +
+      '<span class="' + (stato.spuntati[i.id] ? 'sr-barrato' : '') + '">' + esc(i.nome) + '</span>' +
+      '<span class="sr-dati sr-qta">' + esc(mostraQta(i.qta, f)) + ' ' + esc(i.unita) + '</span></li>').join('') +
+    '</ul>' +
+    '<button class="sr-aggiungi" data-a="allaSpesa">' + I.carrello + ' Aggiungi alla lista della spesa</button>' +
+  '</section>' +
+  '<section class="sr-sezione"><h3>Procedimento</h3><ol class="sr-passaggi">' +
+    r.passaggi.filter(p => p.testo).map((p, n) => {
+      const on = attivo === p.id;
+      return '<li class="' + (on ? 'sr-passo-attivo' : '') + '">' +
+        '<span class="sr-numero" style="' + (on ? 'background:' + cat.colore + ';color:#fff;border-color:' + cat.colore : '') + '">' + String(n + 1).padStart(2, '0') + '</span>' +
+        '<div><p>' + esc(p.testo) + '</p>' +
+        (parseInt(p.minuti, 10) > 0 ? '<button class="sr-avvia" data-a="avvia" data-id="' + p.id + '" data-n="' + (n + 1) + '">' + I.orologio + ' ' + p.minuti + ' min · avvia timer</button>' : '') +
+        '</div></li>';
+    }).join('') +
+  '</ol></section>' +
+  '<div class="sr-azioni">' +
+    '<button class="sr-bottone sr-bottone-icona" data-a="condividi" aria-label="Condividi">' + I.condividi + '</button>' +
+    '<button class="sr-bottone" data-a="modifica">' + I.matita + ' Modifica</button>' +
+    '<button class="sr-bottone sr-bottone-rosso" data-a="chiediElimina">' + I.cestino + ' Elimina</button>' +
+  '</div>';
+}
+
+function vistaEditor() {
+  const b = stato.bozza;
+  return '' +
+  '<header class="sr-testata sr-testata-editor">' +
+    '<button class="sr-tondo" data-a="annulla" aria-label="Annulla">' + I.x + '</button>' +
+    '<h1 class="sr-marchio sr-marchio-piccolo">' + (stato.nuova ? 'Nuova ricetta' : 'Modifica ricetta') + '</h1>' +
+    '<button class="sr-bottone sr-bottone-pieno" data-a="salva">Salva</button>' +
+  '</header>' +
+  '<div class="sr-modulo">' +
+    '<label class="sr-campo"><span class="sr-etichetta">Nome della ricetta</span>' +
+      '<input data-in="campo" data-campo="titolo" value="' + esc(b.titolo) + '" placeholder="Es. Pasta e patate"></label>' +
+    '<div class="sr-etichetta sr-spazio">Categoria</div>' +
+    '<div class="sr-filtri">' + CATEGORIE.map(c =>
+      '<button class="sr-filtro' + (b.categoria === c.id ? ' sr-filtro-on' : '') + '" data-a="cat" data-v="' + c.id + '" style="' +
+      (b.categoria === c.id ? 'background:' + c.colore + ';border-color:' + c.colore : 'color:' + c.colore) + '">' + c.nome + '</button>').join('') + '</div>' +
+    '<button class="sr-foto" data-a="foto">' + (b.immagine ? '<img src="' + b.immagine + '" alt="">' :
+      '<span class="sr-foto-vuota">' + I.fotocamera + ' Aggiungi una foto</span>') + '</button>' +
+    (b.immagine ? '<button class="sr-testo-azione" data-a="togliFoto">Rimuovi foto</button>' : '') +
+    '<div class="sr-terzine">' +
+      '<label class="sr-campo"><span class="sr-etichetta">Prep. (min)</span><input inputmode="numeric" data-in="campo" data-campo="tempoPrep" value="' + esc(b.tempoPrep) + '" placeholder="15"></label>' +
+      '<label class="sr-campo"><span class="sr-etichetta">Cottura (min)</span><input inputmode="numeric" data-in="campo" data-campo="tempoCottura" value="' + esc(b.tempoCottura) + '" placeholder="30"></label>' +
+      '<label class="sr-campo"><span class="sr-etichetta">Porzioni</span><input inputmode="numeric" data-in="campo" data-campo="porzioni" value="' + esc(b.porzioni) + '" placeholder="4"></label>' +
+    '</div>' +
+    '<label class="sr-campo"><span class="sr-etichetta">Note</span>' +
+      '<textarea rows="2" data-in="campo" data-campo="note" placeholder="Varianti, consigli, da chi arriva la ricetta…">' + esc(b.note) + '</textarea></label>' +
+    '<h3 class="sr-sotto">Ingredienti</h3>' +
+    b.ingredienti.map(i => '<div class="sr-riga-lista">' +
+      '<input class="sr-mini-input" inputmode="decimal" data-in="ing" data-id="' + i.id + '" data-campo="qta" value="' + esc(i.qta) + '" placeholder="200">' +
+      '<input class="sr-mini-input" data-in="ing" data-id="' + i.id + '" data-campo="unita" value="' + esc(i.unita) + '" placeholder="g">' +
+      '<input data-in="ing" data-id="' + i.id + '" data-campo="nome" value="' + esc(i.nome) + '" placeholder="ingrediente">' +
+      '<button class="sr-togli" data-a="delIng" data-id="' + i.id + '" aria-label="Togli">' + I.x + '</button></div>').join('') +
+    '<button class="sr-aggiungi" data-a="addIng">' + I.piu + ' Aggiungi ingrediente</button>' +
+    '<h3 class="sr-sotto">Passaggi</h3>' +
+    b.passaggi.map((p, n) => '<div class="sr-riga-passo"><span class="sr-numero">' + String(n + 1).padStart(2, '0') + '</span>' +
+      '<div class="sr-riga-passo-corpo">' +
+        '<textarea rows="2" data-in="passo" data-id="' + p.id + '" data-campo="testo" placeholder="Descrivi il passaggio">' + esc(p.testo) + '</textarea>' +
+        '<div class="sr-riga-passo-piede">' +
+          '<input class="sr-mini-input" inputmode="numeric" data-in="passo" data-id="' + p.id + '" data-campo="minuti" value="' + esc(p.minuti) + '" placeholder="min">' +
+          '<span class="sr-dati">minuti (facoltativo, crea il timer)</span>' +
+          '<button class="sr-togli" data-a="delPasso" data-id="' + p.id + '" aria-label="Togli">' + I.x + '</button>' +
+        '</div></div></div>').join('') +
+    '<button class="sr-aggiungi" data-a="addPasso">' + I.piu + ' Aggiungi passaggio</button>' +
+    '<button class="sr-bottone sr-bottone-pieno sr-largo" data-a="salva">Salva ricetta</button>' +
+  '</div>';
+}
+
+function vistaSpesa() {
+  const restanti = stato.spesa.filter(v => !v.spuntato).length;
+  const ordinate = stato.spesa.map((v, i) => ({ v: v, i: i }))
+    .sort((a, b) => a.v.spuntato === b.v.spuntato ? a.i - b.i : (a.v.spuntato ? 1 : -1)).map(x => x.v);
+  return '' +
+  '<header class="sr-testata sr-testata-editor">' +
+    '<button class="sr-tondo" data-a="home" aria-label="Indietro">' + I.freccia + '</button>' +
+    '<h1 class="sr-marchio sr-marchio-piccolo">Lista della spesa</h1>' +
+    '<span class="sr-dati">' + restanti + ' da prendere</span>' +
+  '</header>' +
+  '<div class="sr-riga-lista sr-aggiunta">' +
+    '<input class="sr-mini-input" inputmode="decimal" data-in="voceQta" value="' + esc(stato.voceQta) + '" placeholder="q.tà">' +
+    '<input data-in="voceNome" value="' + esc(stato.voceNome) + '" placeholder="Aggiungi una voce">' +
+    '<button class="sr-tondo sr-tondo-pieno" data-a="spesaAdd" aria-label="Aggiungi">' + I.piu + '</button>' +
+  '</div>' +
+  (stato.spesa.length === 0
+    ? '<div class="sr-vuoto"><p class="sr-vuoto-titolo">La lista è vuota</p><p class="sr-vuoto-testo">Aprendo una ricetta puoi mandare qui tutti i suoi ingredienti, già ricalcolati sulle porzioni che ti servono.</p></div>'
+    : '<ul class="sr-ingredienti sr-spesa-lista">' + ordinate.map(v =>
+        '<li><button class="sr-spunta' + (v.spuntato ? ' sr-spunta-on' : '') + '" data-a="spesaCambia" data-id="' + v.id + '" aria-label="Preso">' + (v.spuntato ? I.ok : '') + '</button>' +
+        '<span class="' + (v.spuntato ? 'sr-barrato' : '') + '">' + esc(v.nome) +
+        (v.origine ? '<span class="sr-origine">' + esc(v.origine) + '</span>' : '') + '</span>' +
+        '<span class="sr-dati sr-qta">' + (v.qta !== null && v.qta !== '' ? String(v.qta).replace('.', ',') : '') + ' ' + esc(v.unita) + '</span>' +
+        '<button class="sr-togli" data-a="spesaTogli" data-id="' + v.id + '" aria-label="Togli">' + I.x + '</button></li>').join('') +
+      '</ul><div class="sr-piede-azioni">' +
+        '<button class="sr-bottone" data-a="spesaPuliti">Togli i presi</button>' +
+        '<button class="sr-bottone sr-bottone-rosso" data-a="spesaSvuota">Svuota lista</button></div>');
+}
+
+function vistaArchivio() {
+  return '' +
+  '<header class="sr-testata sr-testata-editor">' +
+    '<button class="sr-tondo" data-a="home" aria-label="Indietro">' + I.freccia + '</button>' +
+    '<h1 class="sr-marchio sr-marchio-piccolo">Backup</h1>' +
+    '<span class="sr-dati">' + stato.indice.length + ' ricette</span>' +
+  '</header>' +
+  '<div class="sr-modulo">' +
+    '<div class="sr-blocco"><h3 class="sr-sotto sr-primo">Salva una copia</h3>' +
+      '<p>Crea un file con tutte le ricette, foto comprese. Tienilo nel telefono o mandatelo via mail: da lì rimetti tutto se cambi telefono.</p>' +
+      '<button class="sr-bottone sr-largo-corto sr-bottone-pieno" data-a="backup">Crea il backup</button>' +
+      (stato.pacco ? '<textarea class="sr-pacco" rows="4" readonly>' + esc(stato.pacco) + '</textarea>' +
+        '<button class="sr-aggiungi" data-a="copiaBackup">' + I.copia + ' Copia il testo del backup</button>' : '') +
+    '</div>' +
+    '<div class="sr-blocco"><h3 class="sr-sotto sr-primo">Rimetti le ricette</h3>' +
+      '<p>Scegli un file di backup oppure incolla qui il testo. Le ricette già presenti vengono aggiornate, le altre si aggiungono.</p>' +
+      '<button class="sr-bottone sr-largo-corto" data-a="scegliFile">' + I.carica + ' Scegli un file</button>' +
+      '<textarea class="sr-pacco sr-pacco-alto" rows="3" data-in="incolla" placeholder="…oppure incolla qui il testo del backup">' + esc(stato.incolla) + '</textarea>' +
+      '<button class="sr-aggiungi" data-a="ripristina">Ripristina dal testo incollato</button>' +
+    '</div>' +
+  '</div>';
+}
+
+/* ───────── render ───────── */
+function render(scorri) {
+  const v = stato.vista;
+  guscio.innerHTML = v === 'lista' ? vistaLista()
+    : v === 'dettaglio' ? vistaDettaglio()
+    : v === 'editor' ? vistaEditor()
+    : v === 'spesa' ? vistaSpesa()
+    : vistaArchivio();
+  renderFisso();
+  renderStrati();
+  if (scorri !== false) window.scrollTo(0, 0);
+}
+
+function renderFisso() {
+  let h = '';
+  if (stato.vista === 'lista') {
+    h = '<div class="sr-ancora sr-ancora-destra"><button class="sr-fab" data-a="crea" aria-label="Nuova ricetta">' + I.piu + '</button></div>';
+  } else if (stato.vista === 'dettaglio' && stato.timer) {
+    const t = stato.timer, perc = t.durata ? ((t.durata - t.restante) / t.durata) * 100 : 0;
+    h = '<div class="sr-ancora"><div class="sr-timer' + (t.finito ? ' sr-timer-finito' : '') + '">' +
+      '<div class="sr-timer-riga">' +
+        '<span class="sr-timer-cifre" id="cifre">' + cronometro(t.restante) + '</span>' +
+        '<div class="sr-timer-info"><span class="sr-etichetta sr-timer-passo">Passaggio ' + t.n + '</span>' +
+        '<span class="sr-timer-testo">' + (t.finito ? 'Tempo scaduto' : esc(t.testo)) + '</span></div>' +
+        '<button class="sr-tondo" data-a="timerAzzera" aria-label="Azzera">' + I.giro + '</button>' +
+        '<button class="sr-tondo sr-tondo-pieno" data-a="timerPausa" aria-label="Avvia o pausa">' + (t.inCorso ? I.pausa : I.play) + '</button>' +
+        '<button class="sr-tondo" data-a="timerChiudi" aria-label="Chiudi">' + I.x + '</button>' +
+      '</div><div class="sr-progresso"><span id="barra" style="width:' + perc + '%"></span></div>' +
+    '</div></div>';
+  }
+  fisso.innerHTML = h;
+}
+
+function renderStrati() {
+  strati.innerHTML = stato.conferma
+    ? '<div class="sr-velo" data-a="chiudiModale"><div class="sr-modale" data-stop="1">' +
+      '<h4>Elimino «' + esc(stato.corrente.titolo) + '»?</h4>' +
+      '<p>La ricetta viene tolta dallo schedario e non si può recuperare.</p>' +
+      '<div class="sr-modale-azioni"><button class="sr-bottone" data-a="chiudiModale">Annulla</button>' +
+      '<button class="sr-bottone sr-bottone-rosso" data-a="elimina">Elimina</button></div></div></div>'
+    : '';
+}
+
+let tAvviso;
+function avvisa(t) {
+  let el = document.getElementById('avviso');
+  if (!el) { el = document.createElement('div'); el.id = 'avviso'; el.className = 'sr-avviso'; document.body.appendChild(el); }
+  el.textContent = t;
+  clearTimeout(tAvviso);
+  tAvviso = setTimeout(() => { if (el) el.remove(); }, 2400);
+}
+
+/* ───────── azioni sui dati ───────── */
+const voceIndice = r => ({
+  id: r.id, titolo: r.titolo || 'Senza nome', categoria: r.categoria,
+  tempoTot: (parseInt(r.tempoPrep, 10) || 0) + (parseInt(r.tempoCottura, 10) || 0),
+  preferito: !!r.preferito, miniatura: r.miniatura || null,
+  cerca: [r.titolo].concat(r.ingredienti.map(i => i.nome)).join(' ').toLowerCase()
+});
+
+function salvaRicetta(r) {
+  scrivi(kr(r.id), r);
+  const v = voceIndice(r);
+  stato.indice = stato.indice.some(x => x.id === r.id)
+    ? stato.indice.map(x => x.id === r.id ? v : x)
+    : [v].concat(stato.indice);
+  scrivi(KI, stato.indice);
+}
+
+function salvaSpesa(l) { stato.spesa = l; scrivi(KS, l); }
+
+/* ───────── eventi ───────── */
+document.addEventListener('input', e => {
+  const el = e.target.closest('[data-in]');
+  if (!el) return;
+  const t = el.dataset.in;
+  if (t === 'campo') {
+    stato.bozza[el.dataset.campo] = el.dataset.campo === 'porzioni' ? (parseInt(el.value, 10) || '') : el.value;
+  } else if (t === 'ing' || t === 'passo') {
+    const lista = t === 'ing' ? stato.bozza.ingredienti : stato.bozza.passaggi;
+    const riga = lista.find(x => x.id === el.dataset.id);
+    if (riga) riga[el.dataset.campo] = el.value;
+  } else if (t === 'cerca') {
+    stato.cerca = el.value;
+    const box = document.getElementById('elenco');
+    if (box) box.innerHTML = elencoHTML();
+  } else if (t === 'voceNome') { stato.voceNome = el.value; }
+  else if (t === 'voceQta') { stato.voceQta = el.value; }
+  else if (t === 'incolla') { stato.incolla = el.value; }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.closest('[data-in="voceNome"]')) { e.preventDefault(); aggiungiVoce(); }
+});
+
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-a]');
+  if (!el) return;
+  const a = el.dataset.a, id = el.dataset.id, v = el.dataset.v;
+  if (a === 'chiudiModale' && e.target.closest('[data-stop]') && el.classList.contains('sr-velo')) return;
+
+  switch (a) {
+    case 'apri': {
+      const r = leggi(kr(id));
+      if (!r) { avvisa('Ricetta non trovata'); return; }
+      stato.corrente = r; stato.porzioni = r.porzioni || 4; stato.spuntati = {}; stato.timer = null;
+      stato.vista = 'dettaglio'; render(); break;
+    }
+    case 'home': stato.vista = 'lista'; stato.corrente = null; stato.timer = null; render(); break;
+    case 'crea': stato.bozza = nuovaRicetta(); stato.nuova = true; stato.vista = 'editor'; render(); break;
+    case 'modifica': stato.bozza = JSON.parse(JSON.stringify(stato.corrente)); stato.nuova = false; stato.vista = 'editor'; render(); break;
+    case 'annulla': stato.vista = stato.corrente ? 'dettaglio' : 'lista'; render(); break;
+    case 'salva': {
+      const b = stato.bozza;
+      if (!b.titolo.trim()) { avvisa('Dai un nome alla ricetta'); return; }
+      b.porzioni = b.porzioni || 1;
+      salvaRicetta(b);
+      stato.corrente = b; stato.porzioni = b.porzioni; stato.spuntati = {};
+      stato.vista = 'dettaglio'; render(); avvisa('Ricetta salvata'); break;
+    }
+    case 'cat': stato.bozza.categoria = v; render(false); break;
+    case 'addIng': stato.bozza.ingredienti.push({ id: uid(), qta: '', unita: '', nome: '' }); render(false); break;
+    case 'addPasso': stato.bozza.passaggi.push({ id: uid(), testo: '', minuti: '' }); render(false); break;
+    case 'delIng': if (stato.bozza.ingredienti.length > 1) { stato.bozza.ingredienti = stato.bozza.ingredienti.filter(x => x.id !== id); render(false); } break;
+    case 'delPasso': if (stato.bozza.passaggi.length > 1) { stato.bozza.passaggi = stato.bozza.passaggi.filter(x => x.id !== id); render(false); } break;
+    case 'foto': document.getElementById('fileFoto').click(); break;
+    case 'togliFoto': stato.bozza.immagine = null; stato.bozza.miniatura = null; render(false); break;
+    case 'filtro': stato.filtro = v; render(false); break;
+    case 'pulisciCerca': stato.cerca = ''; render(false); break;
+    case 'esempio': salvaRicetta(ESEMPIO()); render(); avvisa('Ricetta d\u2019esempio aggiunta'); break;
+    case 'preferito': {
+      stato.corrente.preferito = !stato.corrente.preferito;
+      salvaRicetta(stato.corrente); render(false); break;
+    }
+    case 'porzPiu': stato.porzioni = Math.min(50, stato.porzioni + 1); render(false); break;
+    case 'porzMeno': stato.porzioni = Math.max(1, stato.porzioni - 1); render(false); break;
+    case 'spunta': stato.spuntati[id] = !stato.spuntati[id]; render(false); break;
+    case 'avvia': {
+      const p = stato.corrente.passaggi.find(x => x.id === id);
+      const s = (parseInt(p.minuti, 10) || 0) * 60;
+      stato.timer = { passoId: p.id, n: parseInt(el.dataset.n, 10), testo: p.testo, durata: s, restante: s, inCorso: true, finito: false };
+      render(false); break;
+    }
+    case 'timerPausa': stato.timer.inCorso = !stato.timer.inCorso; stato.timer.finito = false; if (!stato.timer.restante) stato.timer.restante = stato.timer.durata; renderFisso(); break;
+    case 'timerAzzera': stato.timer.restante = stato.timer.durata; stato.timer.inCorso = false; stato.timer.finito = false; renderFisso(); break;
+    case 'timerChiudi': stato.timer = null; render(false); break;
+    case 'chiediElimina': stato.conferma = true; renderStrati(); break;
+    case 'chiudiModale': stato.conferma = false; renderStrati(); break;
+    case 'elimina': {
+      cancellaChiave(kr(stato.corrente.id));
+      stato.indice = stato.indice.filter(x => x.id !== stato.corrente.id);
+      scrivi(KI, stato.indice);
+      stato.conferma = false; stato.corrente = null; stato.timer = null; stato.vista = 'lista';
+      render(); avvisa('Ricetta eliminata'); break;
+    }
+    case 'spesa': stato.vista = 'spesa'; render(); break;
+    case 'archivio': stato.vista = 'archivio'; render(); break;
+    case 'allaSpesa': {
+      const r = stato.corrente;
+      const f = (r.porzioni ? stato.porzioni / r.porzioni : 1) || 1;
+      const lista = stato.spesa.map(x => Object.assign({}, x));
+      let n = 0;
+      r.ingredienti.filter(i => i.nome && i.nome.trim()).forEach(i => {
+        const q = numero(i.qta);
+        const scalata = q === null ? null : Math.round(q * f * 100) / 100;
+        const gemella = lista.find(x => !x.spuntato && normalizza(x.nome) === normalizza(i.nome) && normalizza(x.unita) === normalizza(i.unita));
+        if (gemella && gemella.qta !== null && scalata !== null) gemella.qta = Math.round((gemella.qta + scalata) * 100) / 100;
+        else if (!gemella) lista.push({ id: uid(), nome: i.nome.trim(), qta: scalata, unita: i.unita || '', spuntato: false, origine: r.titolo });
+        n++;
+      });
+      salvaSpesa(lista);
+      avvisa(n + (n === 1 ? ' voce aggiunta' : ' voci aggiunte') + ' alla spesa'); break;
+    }
+    case 'spesaAdd': aggiungiVoce(); break;
+    case 'spesaCambia': salvaSpesa(stato.spesa.map(x => x.id === id ? Object.assign({}, x, { spuntato: !x.spuntato }) : x)); render(false); break;
+    case 'spesaTogli': salvaSpesa(stato.spesa.filter(x => x.id !== id)); render(false); break;
+    case 'spesaPuliti': salvaSpesa(stato.spesa.filter(x => !x.spuntato)); render(false); break;
+    case 'spesaSvuota': salvaSpesa([]); render(false); break;
+    case 'condividi': {
+      const testo = formattaRicetta(stato.corrente);
+      try { if (navigator.share) { await navigator.share({ title: stato.corrente.titolo, text: testo }); return; } }
+      catch (err) { if (err && err.name === 'AbortError') return; }
+      avvisa(await copiaTesto(testo) ? 'Ricetta copiata' : 'Non riesco a copiare la ricetta');
+      break;
+    }
+    case 'backup': {
+      const ricette = stato.indice.map(x => leggi(kr(x.id))).filter(Boolean);
+      stato.pacco = JSON.stringify({ app: 'schedario', versione: 1, data: new Date().toISOString(), ricette: ricette });
+      const nome = 'schedario-' + new Date().toISOString().slice(0, 10) + '.json';
+      render(false);
+      avvisa(scaricaFile(nome, stato.pacco) ? 'Backup scaricato' : 'Backup pronto qui sotto');
+      break;
+    }
+    case 'copiaBackup': avvisa(await copiaTesto(stato.pacco) ? 'Backup copiato' : 'Selezionalo e copialo a mano'); break;
+    case 'scegliFile': document.getElementById('fileBackup').click(); break;
+    case 'ripristina': if (stato.incolla.trim()) importa(stato.incolla); break;
+  }
+});
+
+function aggiungiVoce() {
+  if (!stato.voceNome.trim()) return;
+  salvaSpesa(stato.spesa.concat([{ id: uid(), nome: stato.voceNome.trim(), qta: numero(stato.voceQta), unita: '', spuntato: false, origine: null }]));
+  stato.voceNome = ''; stato.voceQta = '';
+  render(false);
+}
+
+function importa(testo) {
+  let dati;
+  try { dati = JSON.parse(testo); } catch (e) { avvisa('Il file non è leggibile'); return; }
+  const ricette = Array.isArray(dati) ? dati : (dati && dati.ricette);
+  if (!Array.isArray(ricette) || !ricette.length) { avvisa('Nessuna ricetta in questo file'); return; }
+  let n = 0;
+  ricette.forEach(r => {
+    if (!r || !r.id || !r.titolo) return;
+    const pulita = Object.assign(nuovaRicetta(), r, {
+      ingredienti: Array.isArray(r.ingredienti) ? r.ingredienti : [],
+      passaggi: Array.isArray(r.passaggi) ? r.passaggi : []
+    });
+    salvaRicetta(pulita); n++;
+  });
+  stato.incolla = '';
+  render();
+  avvisa(n + (n === 1 ? ' ricetta rimessa' : ' ricette rimesse') + ' nello schedario');
+}
+
+document.getElementById('fileFoto').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f || !stato.bozza) return;
+  try {
+    stato.bozza.immagine = await ridimensiona(f, 900, 0.68);
+    stato.bozza.miniatura = await ridimensiona(f, 240, 0.55);
+    render(false);
+  } catch (err) { avvisa('Non riesco a leggere questa immagine'); }
+});
+
+document.getElementById('fileBackup').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  const fr = new FileReader();
+  fr.onload = ev => importa(String(ev.target.result));
+  fr.readAsText(f);
+});
+
+setInterval(() => {
+  const t = stato.timer;
+  if (!t || !t.inCorso) return;
+  t.restante--;
+  if (t.restante <= 0) { t.restante = 0; t.inCorso = false; t.finito = true; suona(); renderFisso(); return; }
+  const c = document.getElementById('cifre'), b = document.getElementById('barra');
+  if (c) c.textContent = cronometro(t.restante);
+  if (b) b.style.width = ((t.durata - t.restante) / t.durata) * 100 + '%';
+}, 1000);
+
+/* ───────── avvio ───────── */
+stato.indice = leggi(KI) || [];
+stato.spesa = leggi(KS) || [];
+render();
+</script>
+</body>
+</html>
